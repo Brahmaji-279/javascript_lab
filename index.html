@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JS demo</title>
+<style>
+body {
+    font-family: Arial;
+    padding: 20px;
+}
+.box {
+    padding: 10px;
+    border: 1px solid black;
+    margin: 10px 0;
+}
+/* Style for toggle */
+.darkMode {
+    background-color: black;
+    color: white;
+}
+</style>
+</head>
+<body>
+<h1>Startup Website Demo</h1>
+<!-- ================= TASK 4 ================= -->
+<h2>Content Manipulation</h2>
+<p id="para">Welcome to our startup!</p>
+<button onclick="changeText()">Change Text</button>
+<div id="contentArea" class="box"></div>
+<button onclick="addContent()">Add Content</button>
+<button onclick="removeContent()">Remove Content</button>
+<!-- ================= TASK 5 ================= -->
+<h2>Styling</h2>
+<div id="styleBox" class="box">Watch my style change</div>
+<button onclick="applyStyle()">Apply Style</button>
+<button onclick="toggleTheme()">Toggle Theme</button>
+<!-- ================= TASK 6 ================= -->
+<h2>Events</h2>
+<button onclick="handleClick()">Click Me</button>
+<div id="hoverBox" class="box"
+     onmouseover="mouseOver()"
+     onmouseout="mouseOut()">
+     Hover over me
+</div>
+<form onsubmit="return validateForm()">
+    <input type="text" id="username" placeholder="Enter name">
+    <button type="submit">Submit</button>
+</form>
+<!-- ================= TASK 7 ================= -->
+<h2>Interactive Section</h2>
+<button onclick="greetUser()">Enter Name</button>
+<button onclick="printPage()">Print Page</button>
+<script>
+// TASK 1: VARIABLES
+var startupName = "TechNova";   // var
+let teamSize = 5;              // let
+const founder = "Alex";        // const
+console.log(startupName);
+console.log(teamSize);
+console.log(founder);
+// TASK 2: FUNCTIONS
+// Normal function
+function showWelcome() {
+    console.log("Welcome to " + startupName);
+}
+showWelcome();
+// Arrow functions
+const add = (a, b) => a + b;
+const subtract = (a, b) => a - b;
+console.log("Add:", add(10, 5));
+console.log("Subtract:", subtract(10, 5));
+// TASK 3: BUILT-IN FUNCTIONS
+alert("Welcome to our Startup Website!");
+// Prompt example
+function getUserInput() {
+    let name = prompt("Enter your name:");
+    console.log("User:", name);
+}
+// TASK 4: DOM MANIPULATION
+function changeText() {
+    document.getElementById("para").innerText = "Text Updated!";
+}
+function addContent() {
+    document.getElementById("contentArea").innerHTML += "<p>New content added</p>";
+}
+function removeContent() {
+    document.getElementById("contentArea").innerHTML = "";
+}
+// TASK 5: STYLING WITH JS
+function applyStyle() {
+    let box = document.getElementById("styleBox");
+    box.style.color = "blue";
+    box.style.backgroundColor = "lightgray";
+    box.style.fontSize = "20px";
+}
+function toggleTheme() {
+    document.getElementById("styleBox").classList.toggle("darkMode");
+}
+// TASK 6: EVENT
+function handleClick() {
+    console.log("Button clicked!");
+}
+function mouseOver() {
+    document.getElementById("hoverBox").style.backgroundColor = "yellow";
+}
+function mouseOut() {
+    document.getElementById("hoverBox").style.backgroundColor = "";
+}
+function validateForm() {
+    let name = document.getElementById("username").value;
+    if (name === "") {
+        alert("Name is required!");
+        return false;
+    }
+    console.log("Form submitted:", name);
+    return true;
+}
+// TASK 7: INTERACTIVE
+function greetUser() {
+    let name = prompt("Enter your name:");
+    if (name) {
+        alert("Hello " + name + ", welcome!");
+    }
+}
+function printPage() {
+    window.print();
+}
+</script>
+</body>
+</html>
